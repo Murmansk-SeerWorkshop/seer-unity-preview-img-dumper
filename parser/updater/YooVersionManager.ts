@@ -56,7 +56,7 @@ export default class YooVersionManager {
     const parsed = JSON.parse(fs.readFileSync(this.manifestFilePath, "utf8"));
     const items = new Map<string, ManifestItem>();
     for (const [k, v] of Object.entries(parsed.items))
-      items.set(k, v as ManifestItem);
+      items.set(k.replaceAll("\\", "/"), v as ManifestItem);
     return { version: parsed.version, items };
   }
 
@@ -89,7 +89,8 @@ export default class YooVersionManager {
   private simplifyManifest(data: PackageManifest): Manifest {
     const items = new Map<string, ManifestItem>();
     for (const b of data.BundleList) {
-      const localFn = path.join(this.localPath, b.BundleName);
+      // The Python exporter reads the same manifest on Windows and Linux.
+      const localFn = path.posix.join(this.localPath.replaceAll("\\", "/"), b.BundleName);
       items.set(localFn, {
         remoteFilename: new URL(b.FileHash, this.remotePath).href,
         localBasename: `${b.BundleName}.bundle`,

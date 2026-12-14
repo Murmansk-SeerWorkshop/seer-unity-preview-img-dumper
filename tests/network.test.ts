@@ -113,6 +113,19 @@ test("manifest download failure never starts resources or saves state", async ()
   assert.equal(saved, 0);
 });
 
+test("old Windows manifest keys are usable by the preview exporter", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "preview-keys-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const manager = new YooVersionManager("DefaultPackage", "https://example.test/", dir);
+  const file = join(dir, "PackageManifest_DefaultPackage.json");
+  writeFileSync(file, JSON.stringify({ version: "1", items: {
+    "DefaultPackage\\game_ui_activitylistpreview": { fileHash: "abc" },
+  }}));
+  const old = manager.loadLocalManifest();
+  manager.saveManifestToLocal(old);
+  assert.equal(JSON.parse(readFileSync(file, "utf8")).items["DefaultPackage/game_ui_activitylistpreview"].fileHash, "abc");
+});
+
 test("version and manifest requests both use bounded retry", async (t) => {
   let versionRequests = 0, manifestRequests = 0;
   const server = createServer((req, res) => {
@@ -124,10 +137,12 @@ test("version and manifest requests both use bounded retry", async (t) => {
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
   t.after(() => server.close());
   const port = (server.address() as { port: number }).port;
-  const manager = new YooVersionManager("DefaultPackage", `http://127.0.0.1:${port}/`, "unused", () => (
-    { PackageVersion: "20261016152125", BundleList: [] } as any
+  const manager = new YooVersionManager("DefaultPackage", `http://127.0.0.1:${port}/`, ".\\DefaultPackage", () => (
+    { PackageVersion: "20261016152125", BundleList: [{ BundleName: "game_dll_gamelogic_dll_bytes", FileHash: "abc" }] } as any
   ));
-  assert.equal((await manager.getRemoteManifest()).version, "20261016152125");
+  const manifest = await manager.getRemoteManifest();
+  assert.equal(manifest.version, "20261016152125");
+  assert.equal(manifest.items.get("DefaultPackage/game_dll_gamelogic_dll_bytes")?.fileHash, "abc");
   assert.equal(versionRequests, 3);
   assert.equal(manifestRequests, 3);
 });
