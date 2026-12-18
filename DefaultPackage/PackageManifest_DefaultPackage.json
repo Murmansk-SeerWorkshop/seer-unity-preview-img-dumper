@@ -1,5 +1,5 @@
 {
-  "version": "20261217215224",
+  "version": "20261218170050",
   "items": {
     "DefaultPackage/game_prefabs_entry": {
       "remoteFilename": "https://newseer.61.com/Assets/StandaloneWindows64/DefaultPackage/2c106cf5ca538b060228b85f24b92b19",
@@ -6182,9 +6182,9 @@
       "fileHash": "d69857a4ad231d212242d87641cc5c27"
     },
     "DefaultPackage/game_dll_gamelogic_dll_bytes": {
-      "remoteFilename": "https://newseer.61.com/Assets/StandaloneWindows64/DefaultPackage/aa50edc00af75356c799f3eea7b5172d",
+      "remoteFilename": "https://newseer.61.com/Assets/StandaloneWindows64/DefaultPackage/51fffb31ec48063b8d59e3521e5d1eb7",
       "localBasename": "game_dll_gamelogic_dll_bytes.bundle",
-      "fileHash": "aa50edc00af75356c799f3eea7b5172d"
+      "fileHash": "51fffb31ec48063b8d59e3521e5d1eb7"
     },
     "DefaultPackage/game_dll_metahotfix_dll_bytes": {
       "remoteFilename": "https://newseer.61.com/Assets/StandaloneWindows64/DefaultPackage/c5a5844cd2f10199d2ced7af2fa8c854",
@@ -6227,9 +6227,9 @@
       "fileHash": "6d62d89ffa7730aed3010971d12d75ea"
     },
     "DefaultPackage/game_dll_weeklyupdate_dll_bytes": {
-      "remoteFilename": "https://newseer.61.com/Assets/StandaloneWindows64/DefaultPackage/7d62e076ec55aaf5c2ea4211d9903266",
+      "remoteFilename": "https://newseer.61.com/Assets/StandaloneWindows64/DefaultPackage/688dac87312f69508351fe3fff94bb8b",
       "localBasename": "game_dll_weeklyupdate_dll_bytes.bundle",
-      "fileHash": "7d62e076ec55aaf5c2ea4211d9903266"
+      "fileHash": "688dac87312f69508351fe3fff94bb8b"
     },
     "DefaultPackage/game_dll_yooasset_dll_bytes": {
       "remoteFilename": "https://newseer.61.com/Assets/StandaloneWindows64/DefaultPackage/3885629a7091e6a79c85ed713831a69f",
@@ -22827,9 +22827,9 @@
       "fileHash": "988e25ab32b4d0bbd3c6fdbd36b0e6a3"
     },
     "DefaultPackage/game_ui_elftrialgame": {
-      "remoteFilename": "https://newseer.61.com/Assets/StandaloneWindows64/DefaultPackage/48957660db4d97eab94cb65a923afc22",
+      "remoteFilename": "https://newseer.61.com/Assets/StandaloneWindows64/DefaultPackage/d1260a1163183d23144ac15a38b73c6f",
       "localBasename": "game_ui_elftrialgame.bundle",
-      "fileHash": "48957660db4d97eab94cb65a923afc22"
+      "fileHash": "d1260a1163183d23144ac15a38b73c6f"
     },
     "DefaultPackage/game_ui_energyresearchstation": {
       "remoteFilename": "https://newseer.61.com/Assets/StandaloneWindows64/DefaultPackage/284ad14d49d23074eb56c638c9efa4b7",
